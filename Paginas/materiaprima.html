@@ -64,6 +64,7 @@
         <button id="btn-salvar" class="btn btn-blue">Salvar</button>
         <button id="btn-editar" class="btn btn-yellow">Editar</button>
         <button id="btn-deletar" class="btn btn-red">Deletar</button>
+        <button id="btn-duplicar" class="btn btn-gray">Duplicar</button>
       </div>
     </section>
 
@@ -268,6 +269,7 @@
       document.getElementById("btn-salvar").addEventListener("click", salvarOuAlterar);
       document.getElementById("btn-editar").addEventListener("click", iniciarEdicao);
       document.getElementById("btn-deletar").addEventListener("click", deletarMateriaPrima);
+      document.getElementById("btn-duplicar").addEventListener("click", duplicarMateriaPrima);
       document.getElementById("busca").addEventListener("input", filtrarMateriasPrimas);
       document.getElementById("btn-buscar").addEventListener("click", filtrarMateriasPrimas);
 
@@ -343,6 +345,29 @@
       modoAcao = "editar";
       desbloquearFormulario();
       document.getElementById("dataAlteracao").value = new Date().toLocaleString('pt-BR');
+    }
+
+    function duplicarMateriaPrima() {
+      if (!document.getElementById("codigo").value) {
+        alert("Selecione uma matéria-prima para duplicar.");
+        return;
+      }
+
+      modoAcao = "incluir";
+      desbloquearFormulario();
+      gerarProximoCodigoSequencial();
+
+      document.getElementById("dataCadastro").value = new Date().toLocaleString('pt-BR');
+      document.getElementById("dataAlteracao").value = "";
+
+      const user = localStorage.getItem("usuarioLogado");
+      if (user) document.getElementById("usuarioResponsavel").value = JSON.parse(user).nome;
+
+      const inputDescricao = document.getElementById("descricao");
+      if (inputDescricao && inputDescricao.value.trim()) {
+        inputDescricao.value = `${inputDescricao.value.trim()} (Cópia)`;
+      }
+      inputDescricao.focus();
     }
 
     async function salvarOuAlterar() {

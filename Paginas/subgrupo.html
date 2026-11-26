@@ -6,6 +6,20 @@
   <title>Dashboard - Cadastro de Subgrupo</title>
   <link rel="stylesheet" href="../style.css">
   <script src="https://kit.fontawesome.com/4866ffbdb2.js" crossorigin="anonymous"></script>
+  <style>
+    .table-scroll-limit {
+      max-height: 540px;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+
+    .table-scroll-limit thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: #ffffff;
+    }
+  </style>
 </head>
 <body>
 
@@ -102,7 +116,7 @@
           </div>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive table-scroll-limit">
           <table id="tabela-subgrupos" class="data-table">
             <thead>
               <tr>
